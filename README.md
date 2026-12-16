@@ -1,0 +1,73 @@
+### ❤️ Model + Rule 110:
+Timeless Relational Computation
+---
+
+A minimal, concise specification and architectural overview of **Love Model**—a generative relational system without global time—instantiated with **Rule 110** to form an asynchronous, Turing-complete computation graph (causal DAG).
+
+---
+
+## Core Concepts
+
+### Love Model
+A generative relational system operating without a global clock, built around immutable entities and local causal history:
+
+* **Entities & Contexts:**
+  * $S$: set of immutable, permanent **Subjects** ($s \in S$).
+  * $r(a, b)$: ordered relation between Subjects $a, b \in S$.
+  * $o \in S \cup \{\emptyset\}$: **observer** ($\emptyset$ indicates no observer).
+  * $k = (a, b, o)$: **context** of the relation.
+  * $h(k)$: **local history** of context $k$ (recorded status transitions and generated Subjects).
+  * $\mathrm{status}(k) \in \{\mathrm{OBJ}, \mathrm{SUB}\}$ (initial: $\mathrm{OBJ}$):
+    * `OBJ`: remembers only.
+    * `SUB`: eligible to generate.
+
+* **The Rule of Love:**
+  $$L(a, b, o, h(k)) \to \{\mathrm{OBJ}, \mathrm{SUB}\}$$
+  Determines *whether* a context can generate, not *what* is generated.
+
+* **Events** (each appended to $h(k)$):
+  1. **Ignition:** $\mathrm{status}(k) = \mathrm{OBJ} \land L = \mathrm{SUB} \implies \mathrm{status}(k) := \mathrm{SUB}$
+  2. **Fading:** $\mathrm{status}(k) = \mathrm{SUB} \land L = \mathrm{OBJ} \implies \mathrm{status}(k) := \mathrm{OBJ}$
+  3. **Birth:** $\mathrm{status}(k) = \mathrm{SUB} \land L = \mathrm{SUB} \implies S := S \cup P(a, b, o, h(k))$, where $P = F(a, b, h)$ for $o = \emptyset$ and $P = G(a, b, o, h)$ for $o \in S$ (returning a finite, possibly empty set of Subjects).
+
+* **Axioms:**
+  * **A1 (Determinism):** $L, F, G$ are pure functions of their arguments.
+  * **A2 (Locality):** $L, F, G$ read nothing outside $a, b, o$, and $h(k)$.
+  * **A3 (Permanence):** Born Subjects and recorded history entries are never deleted.
+  * **A4 (Identity):** A newborn Subject's identifier is $\mathrm{id} = (k, \text{birth\_number}, \text{position})$.
+  * **A5 (Fairness / Justice):** An event that becomes enabled and remains enabled eventually occurs ($\Diamond \Box\,\mathrm{Enabled}(e, k) \implies \Box \Diamond\,\mathrm{Occurs}(e, k)$).
+
+* **Consequences:**
+  * Events in distinct contexts commute; execution order across independent contexts does not alter the outcome.
+  * History forms a **causal DAG** (directed acyclic graph).
+  * **Tick** = one event; **depth** = longest causal chain.
+  * A faded context can reignite if updated $h(k)$ makes $L = \mathrm{SUB}$.
+
+---
+
+### Rule 110
+The simplest known one-dimensional elementary cellular automaton proven **Turing-complete** (Matthew Cook, 2004).
+
+* **Transition Rule:** A center cell updates from neighbor triple $(L, C, R)$ (left, center, right) according to:
+  $$\mathrm{Rule110}(L, C, R) = (C \lor R) \land \neg(L \land C \land R)$$
+  Binary output table from `(1,1,1)` down to `(0,0,0)`: `01101100` ($= 110_{10}$).
+* **Dynamics:** Asymmetric local transitions produce a periodic background ("ether") supporting propagating **gliders** whose collisions act as logic gates, enabling universal computation.
+
+---
+
+## Synthesis: Love + Rule 110
+
+Combining **Rule 110** with **Love Model** pairs universal computation with asynchronous, clockless execution:
+
+* **Rule 110** provides universal logical expressiveness.
+* **Love Model** eliminates global time—replacing synchronized time steps with causal dependencies ($\prec$) and permanent Subjects in a **causal DAG**.
+* In a structural instantiation (without external value labels), cell bits and neighborhood adjacency are encoded directly in Subject identifiers $\mathrm{id}(s) = (k, n, p)$ and birth tuple cardinality, letting independent branches advance asynchronously while converging on the same causal computation structure.
+
+---
+
+## Parameters to Configure
+
+To run or implement a concrete simulation, specify:
+1. Initial set of Subjects $S_0$.
+2. Pure transition rule $L(a, b, o, h(k))$.
+3. Birth functions $F(a, b, h)$ (for $o = \emptyset$) and $G(a, b, o, h)$ (for $o \in S$).
