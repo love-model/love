@@ -55,7 +55,7 @@ The simplest known one-dimensional elementary cellular automaton proven **Turing
 
 ---
 
-## Synthesis: Love + Rule 110
+## Genesis: Love + Rule 110
 
 Combining **Rule 110** with **Love Model** pairs universal computation with asynchronous, clockless execution:
 
