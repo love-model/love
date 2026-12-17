@@ -1,4 +1,4 @@
-### ❤️ Model + Rule 110:
+### ❤️ Model + Rule OneTen:
 Timeless Relational Computation
 ---
 
