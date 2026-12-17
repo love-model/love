@@ -50,7 +50,7 @@ The simplest known one-dimensional elementary cellular automaton proven **Turing
 
 * **Transition Rule:** A center cell updates from neighbor triple $(L, C, R)$ (left, center, right) according to:
   $$\mathrm{Rule110}(L, C, R) = (C \lor R) \land \neg(L \land C \land R)$$
-  Binary output table from `(1,1,1)` down to `(0,0,0)`: `01101100` ($= 110_{10}$).
+  Binary output table from `(1,1,1)` down to `(0,0,0)`: `01101110` ($= 110_{10}$).
 * **Dynamics:** Asymmetric local transitions produce a periodic background ("ether") supporting propagating **gliders** whose collisions act as logic gates, enabling universal computation.
 
 ---
