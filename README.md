@@ -12,7 +12,7 @@ A minimal, concise specification and architectural overview of **Love Model**—
 A generative relational system operating without a global clock, built around immutable entities and local causal history:
 
 * **Entities & Contexts:**
-  * $S$: set of immutable, permanent **Subjects** ($s \in S$).
+  * $S$: set of immutable **Subjects**, each with a finite or infinite lifetime ($s \in S$).
   * $r(a, b)$: ordered relation between Subjects $a, b \in S$.
   * $o \in S \cup \{\emptyset\}$: **observer** ($\emptyset$ indicates no observer).
   * $k = (a, b, o)$: **context** of the relation.
@@ -33,13 +33,14 @@ A generative relational system operating without a global clock, built around im
 * **Axioms:**
   * **A1 (Determinism):** $L, F, G$ are pure functions of their arguments.
   * **A2 (Locality):** $L, F, G$ read nothing outside $a, b, o$, and $h(k)$.
-  * **A3 (Permanence):** Born Subjects and recorded history entries are never deleted.
+  * **A3 (Mortality):** Each Subject $x$ gets $\mathrm{ttl}(x) \in \mathbb{N} \cup \{\infty\}$, fixed at birth by $F$ or $G$ (given directly for $S_0$). Its birth depth $d(x)$ is the depth of its birth event ($0$ for $S_0$). An event at depth $d_e$ in $k = (a, b, o)$ can occur only if $d_e \le d(x) + \mathrm{ttl}(x)$ for every Subject $x \in \{a, b, o\} \setminus \{\emptyset\}$. A dead Subject takes part in no new events; recorded history and identifiers are kept.
   * **A4 (Identity):** A newborn Subject's identifier is $\mathrm{id} = (k, \text{birth\_number}, \text{position})$.
   * **A5 (Fairness / Justice):** An event that becomes enabled and remains enabled eventually occurs ($\Diamond \Box\,\mathrm{Enabled}(e, k) \implies \Box \Diamond\,\mathrm{Occurs}(e, k)$).
 
 * **Consequences:**
   * Events in distinct contexts commute; execution order across independent contexts does not alter the outcome.
   * History forms a **causal DAG** (directed acyclic graph).
+  * Lifetime is counted in depth, not in clock time, so death does not depend on execution order.
   * **Tick** = one event; **depth** = longest causal chain.
   * A faded context can reignite if updated $h(k)$ makes $L = \mathrm{SUB}$.
 
@@ -71,7 +72,7 @@ The simplest known one-dimensional elementary cellular automaton proven **Turing
 Combining **Rule 110** with **Love Model** pairs universal computation with asynchronous, clockless execution:
 
 * **Rule 110** provides universal logical expressiveness.
-* **Love Model** eliminates global time—replacing synchronized time steps with causal dependencies ($\prec$) and permanent Subjects in a **causal DAG**.
+* **Love Model** eliminates global time—replacing synchronized time steps with causal dependencies ($\prec$) and mortal Subjects in a **causal DAG**.
 * In a structural instantiation (without external value labels), cell bits and neighborhood adjacency are encoded directly in Subject identifiers $\mathrm{id}(s) = (k, n, p)$ and birth tuple cardinality, letting independent branches advance asynchronously while converging on the same causal computation structure.
 
 ---
