@@ -45,6 +45,17 @@ A generative relational system operating without a global clock, built around im
 
 ---
 
+### Bio Interpretation
+An analogy for reading the model, not a claim about real biochemistry.
+
+* `OBJ`: remembers only (**RNA**).
+* `SUB`: eligible to generate (**RNA product, replicator**).
+* **CEL**, the Cell (family): a productive group of configured `OBJ` and `SUB` contexts that can stably produce copies of itself (CELs).
+
+A "copy" means the same pattern of contexts and relations built from new Subjects; by A4 no two Subjects are identical. A CEL that reproduces this way is not yet constructed: it needs concrete $S_0$, $L$, $F$ and $G$.
+
+---
+
 ### Rule 110
 The simplest known one-dimensional elementary cellular automaton proven **Turing-complete** (Matthew Cook, 2004).
 
