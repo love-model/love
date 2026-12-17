@@ -77,6 +77,22 @@ The fitness rule is chosen by us, not emergent, and CELs do not compete for reso
 
 ---
 
+### Predictions and Tests
+`python3 test_axioms.py`
+
+| Axioms | Prediction | Test on the evolving CEL |
+|---|---|---|
+| A1, A2 | Event order does not change the result | 29 random orders agree |
+| A2 | Influence spreads at most one cell per Rule 110 step | each single-gene change stays in its light cone |
+| A3 | A lineage ends if TTL is shorter than its life cycle | daughters at TTL 38, none at 37 |
+| A5 | Fair orders reach the same finite history | newest-first and oldest-first agree |
+
+As a negative control, making mutation depend on call order (breaking A1) makes results differ.
+
+These tests check the code; they do not prove the claims for all inputs. A4 is not tested, because the code does not store full nested identifiers. A5 concerns unending runs and cannot be established by finite tests.
+
+---
+
 ### Rule 110
 The simplest known one-dimensional elementary cellular automaton proven **Turing-complete** (Matthew Cook, 2004).
 
