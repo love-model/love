@@ -57,6 +57,13 @@ A "copy" means the same pattern of contexts and relations built from new Subject
 
 ---
 
+### A CEL on Rule 110
+`python3 cel110.py` runs a CEL with a ring of 14 genes. Contexts $(L, R, C)$ apply Rule 110 for 5 steps; then each context $(\text{gene}, \text{product})$ gives birth to the two daughters' genes. With these settings a lineage survives only if gene TTL $\ge 2 \cdot 5 + 2 = 12$ and product TTL $\ge 2$.
+
+Rule 110 sets the CEL's development, not the copying: daughters receive exact gene copies from the birth function, so there is no variation or selection.
+
+---
+
 ### Rule 110
 The simplest known one-dimensional elementary cellular automaton proven **Turing-complete** (Matthew Cook, 2004).
 
