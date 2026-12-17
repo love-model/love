@@ -56,6 +56,13 @@ When $N = S$ and $U = D$, the rule reduces to Rule 110. A state uniform in $y$ a
 
 ---
 
+### A Note on Predecessors
+The XOR terms keep Rule 110 on states uniform in $y$ and $z$, but change global behavior elsewhere. On an infinite lattice the 3D rule is surjective: it is permutive in the North neighbor, so every configuration has a predecessor. Rule 110 alone has unreachable states. This does not automatically hold on a finite periodic grid.
+
+One-dimensional preimage counts, as in Powley and Stepney, *Counting preimages of homogeneous configurations in 1-dimensional cellular automata*, therefore do not carry over directly to 3D.
+
+---
+
 ## Genesis: Love + 3D
 
 A context holds at most three Subjects, so each generation is built in three stages:
