@@ -64,6 +64,19 @@ Rule 110 sets the CEL's development, not the copying: daughters receive exact ge
 
 ---
 
+### Darwin-type Evolution
+`python3 evolve.py` adds three things to the CEL:
+
+* **Heredity:** daughters receive the mother's genes.
+* **Variation:** daughter 0 is exact; each other daughter has one gene flipped, at a site fixed by its ancestry.
+* **Selection:** the score is the number of ones in the Rule 110 product. A CEL has $\min(3, \max(0, \mathrm{score} - 6))$ daughters.
+
+Over 7 generations from 40 random founders, 16 lineages died out under selection. In all 24 survivors the final mean score was higher than in a control where every CEL has 2 daughters (on average 8.42 vs 7.50; this compares only founders whose lineage survived).
+
+The fitness rule is chosen by us, not emergent, and CELs do not compete for resources.
+
+---
+
 ### Rule 110
 The simplest known one-dimensional elementary cellular automaton proven **Turing-complete** (Matthew Cook, 2004).
 
