@@ -1,8 +1,6 @@
-### ❤️ Model + Rule 110:
-Timeless Relational Computation
----
+# ❤️ Model in 3D + Time
 
-A minimal, concise specification and architectural overview of **Love Model**—a generative relational system without global time—instantiated with **Rule 110** to form an asynchronous, Turing-complete computation graph (causal DAG).
+A minimal specification of **Love Model**, a generative relational system without global time, instantiated as a cellular computation in **three spatial dimensions plus causal time**.
 
 ---
 
@@ -34,7 +32,7 @@ A generative relational system operating without a global clock, built around im
   * **A1 (Determinism):** $L, F, G$ are pure functions of their arguments.
   * **A2 (Locality):** $L, F, G$ read nothing outside $a, b, o$, and $h(k)$.
   * **A3 (Permanence):** Born Subjects and recorded history entries are never deleted.
-  * **A4 (Identity):** A newborn Subject's identifier is $\mathrm{id} = (k, \text{birth\_number}, \text{position})$.
+  * **A4 (Identity):** A newborn Subject's identifier is $\mathrm{id} = (k, \text{birth\_number}, \text{position})$. In the 3D instantiation, `position` $\in \{0,1\}$ carries the cell bit.
   * **A5 (Fairness / Justice):** An event that becomes enabled and remains enabled eventually occurs ($\Diamond \Box\,\mathrm{Enabled}(e, k) \implies \Box \Diamond\,\mathrm{Occurs}(e, k)$).
 
 * **Consequences:**
@@ -45,29 +43,53 @@ A generative relational system operating without a global clock, built around im
 
 ---
 
-### Rule 110
-The simplest known one-dimensional elementary cellular automaton proven **Turing-complete** (Matthew Cook, 2004).
+### Rule 110 in Three Dimensions
+Each cell has a bit $C$ and six neighbors: West/East ($x$), North/South ($y$), Up/Down ($z$).
 
-* **Transition Rule:** A center cell updates from neighbor triple $(L, C, R)$ (left, center, right) according to:
-  $$\mathrm{Rule110}(L, C, R) = (C \lor R) \land \neg(L \land C \land R)$$
-  Binary output table from `(1,1,1)` down to `(0,0,0)`: `01101110` ($= 110_{10}$).
-* **Dynamics:** Asymmetric local transitions produce a periodic background ("ether") supporting propagating **gliders** whose collisions act as logic gates, enabling universal computation.
+$$C' = \mathrm{Rule110}(W, C, E) \oplus N \oplus S \oplus U \oplus D$$
 
----
+$$\mathrm{Rule110}(L, C, R) = (C \lor R) \land \neg(L \land C \land R)$$
 
-## Genesis: Love + Rule 110
+The output table from `(1,1,1)` down to `(0,0,0)` is `01101110` ($= 110_{10}$).
 
-Combining **Rule 110** with **Love Model** pairs universal computation with asynchronous, clockless execution:
-
-* **Rule 110** provides universal logical expressiveness.
-* **Love Model** eliminates global time—replacing synchronized time steps with causal dependencies ($\prec$) and permanent Subjects in a **causal DAG**.
-* In a structural instantiation (without external value labels), cell bits and neighborhood adjacency are encoded directly in Subject identifiers $\mathrm{id}(s) = (k, n, p)$ and birth tuple cardinality, letting independent branches advance asynchronously while converging on the same causal computation structure.
+When $N = S$ and $U = D$, the rule reduces to Rule 110. A state uniform in $y$ and $z$ therefore behaves as the 1D automaton. Cook's universality proof (2004) also needs an infinite periodic background, which means an infinite $S_0$; the finite simulation does not provide it.
 
 ---
 
-## Parameters to Configure
+## Genesis: Love + 3D
 
-To run or implement a concrete simulation, specify:
-1. Initial set of Subjects $S_0$.
-2. Pure transition rule $L(a, b, o, h(k))$.
-3. Birth functions $F(a, b, h)$ (for $o = \emptyset$) and $G(a, b, o, h)$ (for $o \in S$).
+A context holds at most three Subjects, so each generation is built in three stages:
+
+| Stage | Context $(a, b, o)$ | Birth function | Newborn carries |
+|---|---|---|---|
+| 1 | $(W, E, \emptyset)$, $(N, S, \emptyset)$, $(U, D, \emptyset)$ | $F$ | pairs $H$, $V$, $Z$ |
+| 2 | $(H, V, \emptyset)$ | $F$ | $M = (H, V)$ |
+| 3 | $(M, Z, C)$ | $G$ | next cell $C'$ |
+
+* **$S_0$:** one Subject per cell; its identifier encodes $(x, y, z)$ and its bit.
+* **$L$:** `SUB` if $(a, b, o)$ matches a row above and $h(k)$ records no birth; otherwise `OBJ`.
+* **$F, G$:** read coordinates, stage and bits from the identifiers of $a, b, o$. Intermediate Subjects carry tuples of bits in place of the single bit in A4.
+
+Each context ignites, gives birth once and fades.
+
+---
+
+## Time
+
+Time is not a fourth coordinate of a grid that exists in advance. It is **causal order**.
+
+* One generation is a chain of 3 stages, or 6 ticks counting ignition and birth.
+* Influence travels at most one cell along one axis per generation.
+* Cells may be at different generations at once. Two cells $d$ steps apart differ by at most $d$ generations, once both have started from a common $S_0$.
+
+---
+
+## Simulation
+
+```bash
+python3 love3d.py
+```
+
+It runs 100 random $5 \times 5 \times 5$ periodic grids for 4 generations in random event order and checks each against a synchronous update. Each side must be at least 5, so that the neighbor pairs stay distinct.
+
+The script is a shortcut: it merges ignition, birth and fading into one step and stores bits as values beside each key.

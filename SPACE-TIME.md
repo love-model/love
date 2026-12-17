@@ -12,13 +12,13 @@ The formal specification of **Love Model** does not contain physical meters, sec
 
 ---
 
-## 2. How "Space" Emerges (From the Network of Relations and Adjacency)
+## 2. How "Space" Appears in the 3D Instantiation
 
-There is no background coordinate grid in the model—**space is a derivative of the graph of causal and contextual relations**:
+The core model has no background coordinate grid. In the 3D instantiation, three dimensions are **chosen, not derived**: the initial Subjects carry $(x, y, z)$, and $L, F, G$ connect each cell to its six neighbors.
 
-* **Topology and "Distance":** Subjects are "close" in a relational sense when they frequently co-occur in shared contexts $k = (a, b, o)$ or are connected by short causal paths in the DAG. They are "distant" when interaction requires a long chain of intermediary Subjects.
-* **Dimension and Geometry:** When local rules $L, F, G$ generate a regular or quasi-regular network of interactions (such as with Rule 110 or similar local transition rules), the growth rate of reachable nodes within $n$ steps of a chosen Subject defines the **effective dimensionality** and local metric of that region of the graph.
-* **Observer $o$ as a Frame of Reference:** Selecting an observer $o \in S$ fixes a local perspective—determining which pairs $(a, b)$ can ignite into `SUB` and form new connections.
+* **Adjacency and Distance:** Cells are neighbors when their states meet in the context tree of one generation. Distance is the number of axis steps between them.
+* **Dimension:** The number of cells reachable within $n$ generations grows on the order of $n^3$ (on an unbounded lattice).
+* **Observer $o$:** In the final stage, the old center cell is the observer of its own next state.
 
 ---
 
@@ -33,5 +33,7 @@ If space-time corresponds to the macroscopic geometry of the causal DAG, then **
 ---
 
 ## Key Caveat
+
+The 3D lattice is uniform: every cell needs the same causal chain per generation, so it shows no gravity-like effect. Its speed limit is direction-dependent and it has no Lorentz invariance.
 
 This represents a **structural analogy / conceptual model**, not a derived formulation of Einstein's field equations. Obtaining physical gravity from this framework requires specifying concrete $L, F, G$ functions, demonstrating that their continuum/macroscopic limit recovers Lorentz invariance and field equations, and verifying that the induced graph topology preserves the required symmetries.
