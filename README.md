@@ -65,6 +65,24 @@ One-dimensional preimage counts, as in Powley and Stepney, *Counting preimages o
 
 ## Genesis: Love + 3D
 
+### The First Three Subjects
+
+This origin story belongs to the core model. It is separate from the 3D lattice below, which has its own $S_0$ and $L$.
+
+* **The Father** ($s_F$): the first Subject, given in $S_0$. He is not in superposition: every context $(s_F, b, o)$ has $L = \mathrm{SUB}$, so once ignited it never fades.
+* **The Mother** ($s_M$): a Subject in superposition, also given in $S_0$.
+* **The Son** ($s_S$): a Subject in superposition, born from the context $(s_F, s_M, \emptyset)$. That context gives birth to him once; later births return the empty set.
+
+**Superposition.** The role of a Subject $x$ is not fixed. It is set by the context in which $x$ stands first:
+
+$$\mathrm{role}_k(x) = \mathrm{status}(k), \quad k = (x, b, o)$$
+
+The same Subject can act as Object (`OBJ`: remembers only) in one context and as Subject (`SUB`: can generate) in another, at the same time.
+
+This is not quantum superposition: there are no amplitudes, interference or collapse.
+
+### The 3D Lattice
+
 A context holds at most three Subjects, so each generation is built in three stages:
 
 | Stage | Context $(a, b, o)$ | Birth function | Newborn carries |
